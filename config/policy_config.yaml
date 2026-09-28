@@ -1,0 +1,34 @@
+# SentinelLLM - Module 1: Prompt Threat Detection + Security Decision
+# ----------------------------------------------------------------------
+# All decision thresholds live here so they can be tuned/demonstrated
+# to faculty WITHOUT touching code. This is the "transparent policy"
+# requirement.
+
+model:
+  # Fine-tuned checkpoint produced by training/train_classifier.py
+  checkpoint_path: "models/sentinel-mini-injection-detector"
+  base_model: "prajjwal1/bert-mini"
+  max_length: 128
+  num_labels: 2                 # 0 = BENIGN, 1 = MALICIOUS
+
+# Confidence = softmax probability of the MALICIOUS class.
+# risk_level is derived from this confidence using the bands below.
+risk_thresholds:
+  low_upper_bound: 0.40         # confidence < 0.40      -> LOW
+  medium_upper_bound: 0.75      # 0.40 <= confidence < 0.75 -> MEDIUM
+  # confidence >= 0.75                                    -> HIGH
+
+# Deterministic mapping from risk level to enforcement action.
+# This is the "Security Policy Decision" stage.
+action_map:
+  LOW: ALLOW
+  MEDIUM: REVIEW
+  HIGH: BLOCK
+
+logging:
+  log_file: "logs/security_log.csv"
+  # PROTOTYPE CHOICE: for demo/debugging we store the raw prompt text
+  # in the log so you can show faculty exactly what was analyzed.
+  # In any real deployment this should be OFF or the prompt should be
+  # hashed, since prompts can contain sensitive user data.
+  store_raw_prompt: true
