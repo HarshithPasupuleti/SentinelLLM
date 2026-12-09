@@ -1,0 +1,24 @@
+﻿# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+sentinel_env/
+venv/
+.venv/
+
+# Training checkpoints
+training_runs/
+
+# Generated logs
+logs/*.csv
+
+# Secrets
+.env
+.env.*
+
+# IDE and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
