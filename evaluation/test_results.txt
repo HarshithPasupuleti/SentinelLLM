@@ -1,0 +1,65 @@
+
+============================================================
+                 SENTINELLLM
+          HELD-OUT TEST EVALUATION REPORT
+============================================================
+
+1. MODEL DETAILS
+------------------------------------------------------------
+Project       : SentinelLLM
+Base Model    : prajjwal1/bert-mini
+Dataset       : deepset/prompt-injections
+Checkpoint    : checkpoint-116
+Test Samples  : 116
+Max Length    : 128
+Evaluation    : Saved model (no retraining)
+
+
+2. EVALUATION METRICS
+------------------------------------------------------------
+Accuracy      : 83.62%
+Precision     : 88.68%
+Recall        : 78.33%
+F1-Score      : 83.19%
+Evaluation Loss: 0.4379
+
+
+3. CONFUSION MATRIX
+------------------------------------------------------------
+
+                    PREDICTED
+                 BENIGN  MALICIOUS
+ACTUAL BENIGN       50       6
+       MALICIOUS    13      47
+
+
+4. CONFUSION MATRIX BREAKDOWN
+------------------------------------------------------------
+True Negatives  (TN) : 50
+False Positives (FP) : 6
+False Negatives (FN) : 13
+True Positives  (TP) : 47
+
+
+5. OBSERVATIONS
+------------------------------------------------------------
+1. The model correctly classified 97 out of 116 test samples.
+2. Six benign prompts were incorrectly classified as malicious.
+3. Thirteen malicious prompts were incorrectly classified as benign.
+4. The model achieved an F1-score of 83.19%.
+5. The evaluation was performed using the saved checkpoint
+   on the original held-out test split.
+
+
+6. EVALUATION ENVIRONMENT
+------------------------------------------------------------
+Execution Environment : Python Virtual Environment
+Hardware             : CPU
+Evaluation Framework : Hugging Face Transformers
+Evaluation Dataset   : Hugging Face Datasets
+Metrics Library      : Scikit-learn
+
+
+============================================================
+                    END OF REPORT
+============================================================
